@@ -64,15 +64,15 @@ spaify();
 
 ```js
 spaify({
-  attribute: "data-spaify",
-  keepHtmlAttributes: false,
-  keepBodyAttributes: false,
-  selectors: {
-    once: "[data-spaify-run=once]",
-    always: "[data-spaify-run=always]",
-    ignore: "a[data-spaify-ignore]",
-    main: "body *[data-spaify-main]",
-  },
+	attribute: "data-spaify",
+	keepHtmlAttributes: false,
+	keepBodyAttributes: false,
+	selectors: {
+		once: "[data-spaify-run=once]",
+		always: "[data-spaify-run=always]",
+		ignore: "a[data-spaify-ignore]",
+		main: "body *[data-spaify-main]",
+	},
 });
 ```
 
@@ -87,26 +87,26 @@ You can customize the transition with CSS:
 ```css
 ::view-transition-old(root),
 ::view-transition-new(root) {
-  animation-duration: 200ms;
+	animation-duration: 200ms;
 }
 
 ::view-transition-old(root) {
-  animation-name: fade-out;
+	animation-name: fade-out;
 }
 
 ::view-transition-new(root) {
-  animation-name: fade-in;
+	animation-name: fade-in;
 }
 
 @keyframes fade-out {
-  to {
-    opacity: 0;
-  }
+	to {
+		opacity: 0;
+	}
 }
 
 @keyframes fade-in {
-  from {
-    opacity: 0;
-  }
+	from {
+		opacity: 0;
+	}
 }
 ```

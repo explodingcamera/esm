@@ -61,30 +61,27 @@ console.log(map);
 
 ```ts
 export type Options = {
-  /** Source filename used for parsing and source map generation. */
-  fileName?: string;
+	/** Source filename used for parsing and source map generation. */
+	fileName?: string;
 
-  /**
-   * Options passed to html-minifier-next, or a custom HTML minifier. Set to false to skip HTML and SVG templates.
-   */
-  html?:
-    | false
-    | Partial<HTMLMinifyOptions>
-    | ((html: string) => string | Promise<string>);
+	/**
+	 * Options passed to html-minifier-next, or a custom HTML minifier. Set to false to skip HTML and SVG templates.
+	 */
+	html?: false | Partial<HTMLMinifyOptions> | ((html: string) => string | Promise<string>);
 
-  /**
-   * Options passed to Lightning CSS, or a custom CSS minifier. Set to false to skip CSS.
-   */
-  css?: false | CSSMinifyOptions | ((css: string) => string | Promise<string>);
+	/**
+	 * Options passed to Lightning CSS, or a custom CSS minifier. Set to false to skip CSS.
+	 */
+	css?: false | CSSMinifyOptions | ((css: string) => string | Promise<string>);
 
-  /** Template tag substrings treated as HTML. Defaults to ["html", "svg"]. */
-  htmlTags?: readonly string[];
+	/** Template tag substrings treated as HTML. Defaults to ["html", "svg"]. */
+	htmlTags?: readonly string[];
 
-  /** Template tag substrings treated as CSS. Defaults to ["css", "style", "styles", "styled"]. */
-  cssTags?: readonly string[];
+	/** Template tag substrings treated as CSS. Defaults to ["css", "style", "styles", "styled"]. */
+	cssTags?: readonly string[];
 
-  /** Generate a source map for changed code. Defaults to true. */
-  sourceMap?: boolean;
+	/** Generate a source map for changed code. Defaults to true. */
+	sourceMap?: boolean;
 };
 ```
 

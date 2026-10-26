@@ -28,7 +28,7 @@ import { defineConfig } from "vite";
 import { minifyTemplateLiterals } from "rollup-plugin-minify-template-literals";
 
 export default defineConfig({
-  plugins: [minifyTemplateLiterals()],
+	plugins: [minifyTemplateLiterals()],
 });
 ```
 
@@ -49,7 +49,7 @@ export default defineConfig({
 import { minifyTemplateLiterals } from "rollup-plugin-minify-template-literals";
 
 export default {
-  plugins: [minifyTemplateLiterals()],
+	plugins: [minifyTemplateLiterals()],
 };
 ```
 
@@ -65,18 +65,18 @@ Be sure to minify template literals before transpiling to ES5. Otherwise, the AP
 
 ```ts
 export interface Options {
-  /**
-   * Pattern or array of patterns of files to minify.
-   */
-  include?: string | RegExp | Array<string | RegExp>;
-  /**
-   * Pattern or array of patterns of files not to minify.
-   */
-  exclude?: string | RegExp | Array<string | RegExp>;
-  /**
-   * Options passed to minify-literals.
-   */
-  minify?: MinifyOptions;
+	/**
+	 * Pattern or array of patterns of files to minify.
+	 */
+	include?: string | RegExp | Array<string | RegExp>;
+	/**
+	 * Pattern or array of patterns of files not to minify.
+	 */
+	exclude?: string | RegExp | Array<string | RegExp>;
+	/**
+	 * Options passed to minify-literals.
+	 */
+	minify?: MinifyOptions;
 }
 ```
 

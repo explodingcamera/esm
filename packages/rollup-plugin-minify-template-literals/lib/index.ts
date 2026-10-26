@@ -1,6 +1,6 @@
 import { createFilter } from "@rollup/pluginutils";
 import { minifyHTMLLiterals, type Options as MinifyOptions } from "minify-literals";
-import type { Plugin } from "rollup";
+import type { Plugin, SourceMapInput } from "rollup";
 
 /** Options for {@link minifyTemplateLiterals}. */
 export type Options = {
@@ -38,7 +38,8 @@ export function minifyTemplateLiterals(options: Options = {}): Plugin {
 
 				return {
 					code: result.code,
-					map: result.map ?? null,
+					// magic-string allows null `sourcesContent` entries, which Rollup handles at runtime.
+					map: (result.map ?? null) as SourceMapInput,
 				};
 			} catch (error) {
 				const message = error instanceof Error ? error.message : String(error);

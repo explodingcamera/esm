@@ -21,10 +21,10 @@ Use the automatic JSX runtime with `jsxImportSource`. In `tsconfig.json`:
 
 ```json
 {
-  "compilerOptions": {
-    "jsx": "react-jsx",
-    "jsxImportSource": "microjsx"
-  }
+	"compilerOptions": {
+		"jsx": "react-jsx",
+		"jsxImportSource": "microjsx"
+	}
 }
 ```
 
@@ -36,21 +36,21 @@ For Deno, use `"jsxImportSource": "npm:microjsx"` in `deno.json`.
 import { render, unsafeHTML, type PropsWithChildren } from "microjsx";
 
 function Layout({ title, children }: PropsWithChildren<{ title: string }>) {
-  return (
-    <html>
-      <head>
-        <title>{title}</title>
-      </head>
-      <body>{children}</body>
-    </html>
-  );
+	return (
+		<html>
+			<head>
+				<title>{title}</title>
+			</head>
+			<body>{children}</body>
+		</html>
+	);
 }
 
 const html = render(
-  <Layout title="Hello">
-    <h1>Hello {"<JSX>"}</h1>
-    {unsafeHTML("<hr>")}
-  </Layout>,
+	<Layout title="Hello">
+		<h1>Hello {"<JSX>"}</h1>
+		{unsafeHTML("<hr>")}
+	</Layout>,
 );
 ```
 
