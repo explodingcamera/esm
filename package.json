@@ -10,10 +10,10 @@
 		"test": "bun test"
 	},
 	"devDependencies": {
-		"@biomejs/biome": "2.6.3",
-		"tsdown": "^0.23.2",
+		"@biomejs/biome": "2.6.9",
+		"tsdown": "^0.23.7",
 		"typescript": "^7.0.2",
-		"bun-types": "^1.4.4"
+		"bun-types": "^1.4.5"
 	},
 	"trustedDependencies": [
 		"@biomejs/biome"

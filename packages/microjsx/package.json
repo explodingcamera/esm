@@ -62,7 +62,7 @@
 		]
 	},
 	"dependencies": {
-		"csstype": "^3.2.3"
+		"csstype": "^3.2.4"
 	},
 	"engines": {
 		"node": ">=22.0.0"
