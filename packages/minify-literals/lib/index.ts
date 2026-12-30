@@ -13,7 +13,7 @@ import { type Template, parseTemplates } from "./literals.js";
 
 type MaybePromise<T> = T | Promise<T>;
 
-/** Options passed to `html-minifier-next` for HTML and SVG template literals. */
+/** Options passed to `html-minifier` for HTML and SVG template literals. */
 export type HTMLMinifyOptions = typeof defaultMinifyOptions & Record<string, unknown>;
 
 /** Custom HTML minifier used for HTML and SVG template literals. */

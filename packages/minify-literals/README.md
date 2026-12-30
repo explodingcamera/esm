@@ -2,7 +2,7 @@
 
 > Minify HTML & CSS markup inside JavaScript/TypeScript template literal strings.
 
-Uses [html-minifier-next](https://www.npmjs.com/package/html-minifier-next) to minify HTML and [lightningcss](https://lightningcss.dev/) to minify CSS.
+Uses [html-minifier](https://www.npmjs.com/package/html-minifier) to minify HTML and [lightningcss](https://lightningcss.dev/) to minify CSS.
 
 ## Installation
 
@@ -65,7 +65,7 @@ export type Options = {
 	fileName?: string;
 
 	/**
-	 * Options passed to html-minifier-next, or a custom HTML minifier. Set to false to skip HTML and SVG templates.
+	 * Options passed to html-minifier, or a custom HTML minifier. Set to false to skip HTML and SVG templates.
 	 */
 	html?: false | Partial<HTMLMinifyOptions> | ((html: string) => string | Promise<string>);
 
