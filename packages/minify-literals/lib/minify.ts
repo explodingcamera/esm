@@ -1,5 +1,5 @@
 import { transform, type TransformOptions } from "lightningcss";
-import { type MinifierOptions as HTMLOptions, minify as minifyHTMLString } from "html-minifier-next";
+import { type MinifierOptions as HTMLOptions, minify as minifyHTMLString } from "html-minifier";
 import type { TemplatePart } from "./literals.js";
 
 export type { TemplatePart } from "./literals.js";
@@ -11,7 +11,7 @@ export const defaultMinifyCSSOptions: CSSOptions = {
 	minify: true,
 };
 
-/** Default html-minifier-next options for HTML and SVG template literals. */
+/** Default html-minifier options for HTML and SVG template literals. */
 export const defaultMinifyOptions: HTMLOptions = {
 	caseSensitive: true,
 	collapseWhitespace: true,
@@ -51,6 +51,12 @@ export async function minifyHTML(html: string, options: HTMLOptions = {}): Promi
 	html = html.replaceAll(/<@TEMPLATE_EXPRESSION(_*)/g, "<TEMPLATE_EXPRESSION$1___");
 	html = html.replaceAll(/<\/@TEMPLATE_EXPRESSION(_*)/g, "</TEMPLATE_EXPRESSION$1___");
 
+	// html-minifier removes duplicate class names, so make repeated placeholders unique.
+	let classIndex = 0;
+	html = html.replaceAll(/\sclass\s*=\s*(?:"[^"]*"|'[^']*')/gi, (attribute) =>
+		attribute.replaceAll(/@TEMPLATE_EXPRESSION_*/g, (placeholder) => `${placeholder}@${classIndex++}@`),
+	);
+
 	if (options.minifyCSS) {
 		if (options.minifyCSS !== true && typeof options.minifyCSS !== "function") {
 			minifyCSSOptions = { ...options.minifyCSS };
@@ -66,11 +72,12 @@ export async function minifyHTML(html: string, options: HTMLOptions = {}): Promi
 		minifyCSS: minifyCSSOptions,
 	});
 
+	result = result.replaceAll(/(@TEMPLATE_EXPRESSION_*)@\d+@/g, "$1");
 	result = result.replaceAll(/<TEMPLATE_EXPRESSION(_*)___/g, "<@TEMPLATE_EXPRESSION$1");
 	result = result.replaceAll(/<\/TEMPLATE_EXPRESSION(_*)___/g, "</@TEMPLATE_EXPRESSION$1");
 
 	if (options.collapseWhitespace) {
-		// html-minifier-next preserves SVG attribute newlines, unlike normal
+		// html-minifier preserves SVG attribute newlines, unlike normal
 		// HTML whitespace. Remove only inside SVG content.
 		const matches = Array.from(result.matchAll(/<svg/g)).reverse();
 		for (const match of matches) {

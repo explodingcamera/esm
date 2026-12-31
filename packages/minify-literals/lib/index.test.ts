@@ -211,7 +211,7 @@ describe("minifyHTMLLiterals()", () => {
 
 	const SOURCE_MIN = `
     function render(title, items, styles) {
-      return html\`<style>\${styles};</style><h1 class="heading">\${title}</h1><button onclick="\${() => eventHandler()}"></button><ul>\${items.map(item => {
+      return html\`<style>\${styles}</style><h1 class="heading">\${title}</h1><button onclick="\${() => eventHandler()}"></button><ul>\${items.map(item => {
             return getHTML()\`<li>\${item}</li>\`;
           })}</ul>\`;
     }
@@ -359,6 +359,17 @@ describe("minifyHTMLLiterals()", () => {
 		});
 		expect(result).toBeTypeOf("object");
 		expect(result!.code).toEqual(MEMBER_EXPRESSION_LITERAL_SOURCE_MIN);
+	});
+
+	it("should keep every expression in a class attribute", async () => {
+		const source = `html\`
+			<div class="a \${b}  a c-\${d} c-\${e}5 \${f}">\${g}</div>
+			<div class='\${h} \${i}'></div>
+		\``;
+
+		expect((await minifyHTMLLiterals(source))?.code).toEqual(
+			`html\`<div class="a \${b} c-\${d} c-\${e}5 \${f}">\${g}</div><div class='\${h} \${i}'></div>\``,
+		);
 	});
 
 	it("should minify multiline svg elements", async () => {

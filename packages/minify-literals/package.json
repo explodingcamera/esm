@@ -42,7 +42,7 @@
 	"dependencies": {
 		"@sveltejs/acorn-typescript": "^1.0.13",
 		"acorn": "^8.19.0",
-		"html-minifier-next": "^9.1.2",
+		"html-minifier": "^5.6.4",
 		"lightningcss": "^1.33.0",
 		"magic-string": "^1.4.5"
 	},

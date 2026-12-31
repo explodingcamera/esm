@@ -56,7 +56,7 @@ describe("minify helpers", () => {
 			expect(twoUnderscores.includes("_")).toEqual(true);
 		});
 
-		it("should return a value that is preserved by html-minifier-next when splitting", async () => {
+		it("should return a value that is preserved by html-minifier when splitting", async () => {
 			const placeholder = getPlaceholder(parts);
 			const minHtml = await minifyHTML(
 				`
@@ -102,7 +102,7 @@ describe("minify helpers", () => {
         `;
 
 			expect(await minifyHTML(html, defaultMinifyOptions)).toEqual(
-				`<style>${placeholder};</style><h1 class="heading">${placeholder}</h1><ul><li>${placeholder}</li></ul>`,
+				`<style>${placeholder}</style><h1 class="heading">${placeholder}</h1><ul><li>${placeholder}</li></ul>`,
 			);
 		});
 	});
